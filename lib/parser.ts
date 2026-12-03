@@ -69,7 +69,7 @@ export const CHAR_LINE_END = 59;
  */
 export const CHAR_WORD_SEP = 39;
 
-export function parse(
+export function burstCoreParse(
   buf: ArrayLike<number>,
   mappedLex: ArrayLike<number>,
   hashIdMap: Record<number, [ArrayLike<number>[], id: number[]]>,
@@ -486,7 +486,7 @@ export function parse(
   }
   return ret;
 }
-export function parsedToString(src: Uint8Array, parsed: number[]) {
+export function burstCoreParsedToString(src: Uint8Array, parsed: number[]) {
   const ret: string[] = [];
   let lastOp0 = 0;
   for (let i = 0; i < parsed.length >>> 2; i++) {
@@ -518,7 +518,7 @@ export function parsedToString(src: Uint8Array, parsed: number[]) {
   }
   return ret.join("");
 }
-export function lex(buf: ArrayLike<number>) {
+export function burstCoreLex(buf: ArrayLike<number>) {
   const ret: number[] = [];
   const LINE_HEAD = 0;
   const IN_LINE = 1;
@@ -593,15 +593,15 @@ export function lex(buf: ArrayLike<number>) {
   return ret;
 }
 
-export function strToArr(str: string) {
+export function burstCoreStrToArr(str: string) {
   return textEnc.encode(str);
 }
 
-export function arrToStr(arr: Uint8Array) {
+export function burstCoreArrToStr(arr: Uint8Array) {
   return textDec.decode(arr);
 }
 
-export function bufSliceHash(buf: ArrayLike<number>, off: number, len: number) {
+export function burstCoreBufSliceHash(buf: ArrayLike<number>, off: number, len: number) {
   let h = 0;
   for (let i = 0; i < len; i++) {
     h ^= (buf[off + i] << ((i & 3) << 3)) + i;
@@ -609,12 +609,12 @@ export function bufSliceHash(buf: ArrayLike<number>, off: number, len: number) {
   return h;
 }
 
-export function createKwHashIdMap(kws: Record<string, number>) {
+export function burstCoreCreateKwHashIdMap(kws: Record<string, number>) {
   const ret: Record<number, [ArrayLike<number>[], id: number[]]> = {};
   for (const w in kws) {
     const k = kws[w as keyof typeof kws];
-    const cr = strToArr(w);
-    const h = bufSliceHash(cr, 0, cr.length);
+    const cr = burstCoreStrToArr(w);
+    const h = burstCoreBufSliceHash(cr, 0, cr.length);
     const crA = ret[h] || (ret[h] = [[], []])
     crA[0].push(cr)
     crA[1].push(k)
