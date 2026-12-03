@@ -486,7 +486,7 @@ export function parse(
   }
   return ret;
 }
-export function hoistedParseToString(src: Uint8Array, parsed: number[]) {
+export function parsedToString(src: Uint8Array, parsed: number[]) {
   const ret: string[] = [];
   let lastOp0 = 0;
   for (let i = 0; i < parsed.length >>> 2; i++) {

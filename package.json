@@ -1,6 +1,6 @@
 {
   "name": "@c8ium/burst-parser",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "files": [
     "dist"
@@ -26,5 +26,6 @@
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
     "vite-plugin-dts": "^5.1.2"
-  }
+  },
+  "license": "MIT"
 }
