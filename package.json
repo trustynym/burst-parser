@@ -18,7 +18,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "publish": "tsc && vite build && npm publish",
+    "pack": "tsc && vite build && npm pack"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
